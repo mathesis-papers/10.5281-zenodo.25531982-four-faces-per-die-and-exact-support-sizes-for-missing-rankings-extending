@@ -1,0 +1,14 @@
+{
+  "doi": "10.5281/zenodo.25531983",
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25531982-four-faces-per-die-and-exact-support-sizes-for-missing-rankings-extending/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25531982-four-faces-per-die-and-exact-support-sizes-for-missing-rankings-extending/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25531982-four-faces-per-die-and-exact-support-sizes-for-missing-rankings-extending",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25531982-four-faces-per-die-and-exact-support-sizes-for-missing-rankings-extending/",
+  "slides": [],
+  "version": 3,
+  "visualizations": [],
+  "work": "bozoki-csato-temesi-2026-ranking-profile"
+}

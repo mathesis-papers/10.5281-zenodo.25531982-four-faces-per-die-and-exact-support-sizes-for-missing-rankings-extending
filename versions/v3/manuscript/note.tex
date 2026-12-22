@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Four faces per die and exact support sizes for missing rankings},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Realizing complete ranking profiles; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Four faces per die and exact support sizes for missing rankings\\[4pt]
+\large Extending Babson et al.\ for the ranking problem of Boz\'oki, Csat\'o and Temesi}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Problem~5 of Boz\'oki, Csat\'o and Temesi (arXiv:2611.23308v1, \S5,
+p.~6, (7)), we sharpen the finite criterion of Babson et al.\ (2024,
+arXiv:2407.20226v1, Theorem~5.3 and Lemma~5.4) to four faces per die
+by varying two laws together. For profiles with a missing ranking,
+Boz\'oki, Csat\'o and Temesi give two necessary inequalities in (13).
+After relabelling, their Theorem~12 shows that these bounds together
+with a third inequality suffice when $v_2=0$ and $v_5v_6>0$ in their
+order~(7). For $v_2=0$ we prove necessity of the third inequality
+without support restrictions and extend sufficiency to $v_5v_6=0$.
+For every realizable profile with a missing ranking, we determine the
+minimum total support and attain it by reweighting a subset of any
+finite realization.
+\end{abstract}
+
+\section{A test for all six probabilities}
+Boz\'oki, Csat\'o and Temesi ask in Problem~5
+\cite[\S5, p.~6, (7)]{bct}, \lq\lq Given $v=(v_1,\ldots,v_6)$ in the
+probability simplex $\Delta_5=\{v\in\mathbb R^6_{\ge0}:\sum_{i=1}^6v_i=1\}$,
+when do there exist independent real-valued random variables $X,Y,Z$ such that
+\[
+\begin{aligned}
+\Pr(X>Y>Z)&=v_1,&\Pr(X>Z>Y)&=v_2,&\Pr(Y>X>Z)&=v_3,\\
+\Pr(Y>Z>X)&=v_4,&\Pr(Z>X>Y)&=v_5,&\Pr(Z>Y>X)&=v_6?\text{\rq\rq}
+\end{aligned}
+\]
+The six events exhaust the mass, so ties have probability zero.
+We give a test using weighted dice with at most four faces each.
+Each face is a distinct value of positive probability.
+
+\begin{theorem}\label{general}
+Let $v$ be a probability vector on the six orders $ABC$ of $X,Y,Z$,
+read as $A>B>C$. Independent real variables realize $v$ if and only if
+there are probability vectors $p_X,p_Y,p_Z$ on $\{1,\ldots,12\}$, each
+with at most four positive entries, satisfying for every order
+\begin{equation}\label{cubic}
+ v_{ABC}=\sum_{12\ge i>j>k\ge1}p_A(i)p_B(j)p_C(k).
+\end{equation}
+\end{theorem}
+
+To encode dice, list the owners of all their faces in \emph{increasing}
+order of value. Drawing one occurrence of each letter independently
+and reading them backwards gives a ranking. Babson et al.\
+\cite[v1, pp.~22--24]{bab} already give a finite criterion by this method.
+Their shortening lemma and limit argument give $3!=6$ occurrences per
+letter \cite[v2, Lemma~5.5 and proof of Theorem~5.4, pp.~23--25]{bab}.
+Fixing two dice reduces this to five. To save the last face we let
+another die vary while preserving one comparison probability.
+
+\newpage
+\section{Reducing two supports together}
+\begin{proof}[Proof of Theorem~\ref{general}]
+Start with finite dice. They have disjoint supports by independence
+and the absence of ties. Fix $X,Y$. Each conditional profile obtained by
+setting $Z$ to one of its faces belongs to the affine space
+\[
+ H=\{u\in\mathbb R^6:u_1+u_2+u_5=\Pr(X>Y),\
+ u_3+u_4+u_6=\Pr(Y>X)\}.
+\]
+Its dimension is four. The target is a convex combination of these
+profiles. Whenever the points $u_i$ with positive weights $\lambda_i$
+are affinely dependent, take a nonzero relation
+$\sum c_i u_i=0$ with $\sum c_i=0$. Subtract
+$c_i\min_{j:c_j>0}(\lambda_j/c_j)$ from each $\lambda_i$.
+This deletes a face and preserves the profile. Applying this reduction
+to each die gives at most five faces apiece.
+
+Take any five-faced die as $Z$, renaming the coordinates accordingly.
+If either other die has at least three faces, call it $Y$. Otherwise
+proceed to the two-face case below. Keep $X$ fixed and vary the weights
+$y_j$ of $Y$ at values $b_j$ along a line preserving
+\[
+ \sum_j y_j=1,\qquad \sum_j y_j\Pr(X>b_j)=\Pr(X>Y).
+\]
+There is a nonzero direction since there are at most two independent
+constraints. Move up to the first zero weight, parametrizing the segment
+by $0\le t\le1$. The five conditional profiles $u_i(t)$ for the fixed
+$Z$-faces vary continuously in the \emph{same} space $H$.
+
+Choose the largest $t$ at which their convex hull contains $v$.
+It exists since the set of pairs $(t,\lambda)$ satisfying
+$\sum_i\lambda_i u_i(t)=v$ is closed in the product of the segment and
+the weight simplex, and is nonempty at $t=0$. If $t=1$, delete a
+$Y$-face. A zero coefficient or affine dependence allows deletion of a
+$Z$-face. In the remaining case the five points form an affine basis
+of $H$ and all coefficients are positive. Inverting the coordinate
+matrix in $H$ gives continuous coefficients near $t$, still positive
+slightly farther along the segment. This contradicts maximality.
+Repeat while possible. Each step reduces the total support.
+
+If a five-face die $Z$ remains, both other dice have at most two faces.
+Merge $Z$-faces in the same gap of their union, including exterior gaps.
+If five survive, the four other faces separate the five $Z$-faces.
+The word begins $ZXZ$ after renaming. Replace this block of masses
+$(u,x,w)$ by $XZX$ with masses
+\[
+ \left(\frac{xw}{u+w},\ u+w,\ \frac{xu}{u+w}\right).
+\]
+Both letter totals and both orders within the block retain their
+masses. All outside faces are larger, so every ranking is preserved.
+The new sizes are $3,2,4$. Relabel all faces in increasing order.
+
+For general laws clip each value to $[-n,n]$, round down to a multiple
+of $1/n$ and add respectively $0,1/(3n),2/(3n)$. The resulting finite
+laws are independent with disjoint ranges. Almost every triple has
+distinct coordinates, so its ranking eventually stabilizes to the
+original one. Bounded convergence gives profile convergence. Each capped
+simplex is a finite union of compact faces. The polynomial image of
+their product in \eqref{cubic} is therefore closed, giving the limit.
+Conversely the product law of a solution realizes the six entries.
+\end{proof}
+
+\newpage
+\section{An absent ranking}
+Renaming the dice lets us take the absent ranking to be $X>Z>Y$.
+
+\begin{theorem}\label{face}
+Let $v$ be a probability vector in decreasing order convention
+$XYZ$, $XZY$, $YXZ$, $YZX$, $ZXY$, $ZYX$ with $v_2=0$. Set $d=v_1+v_5$,
+$q=v_1+v_3$, $s=v_5+v_6$ and let $[E]$ denote the indicator of $E$.
+Independent real variables realize $v$ exactly when
+\begin{equation}\label{ineq}
+ dq\le v_1,\qquad ds\le v_5,\qquad v_1v_5\le dqs.
+\end{equation}
+If feasible, its minimum total number of faces is
+\begin{equation}\label{min}
+ \begin{cases}
+ 4+[dq<v_1]+[ds<v_5]+[v_1v_5<dqs],&v_1v_5>0,\\
+ 2+\#\{i:v_i>0\},&v_1v_5=0.
+ \end{cases}
+\end{equation}
+Every finite realization contains a subsequence attaining this minimum
+after reweighting. Rational profiles admit rational weights on that
+subsequence.
+\end{theorem}
+
+Here $d,q,s$ give the probabilities of $X>Y$, $X>Z$ and $Z>Y$.
+Swapping $X,Z$ gives $w=(v_6,v_5,v_4,v_3,0,v_1)$ when $v_2=0$.
+For $v_5v_6>0$ the branch test of \cite[Theorem~12, pp.~9--10]{bct}
+already yields sufficiency in Theorem~\ref{face}. Indeed, inserting
+$w$ into their (15) and using $q+s+v_4=1$ gives
+\[
+ d'=L'=s,\quad K'=sd,\quad Q'=s(v_1-dq),\quad P'=s(dqs-v_1v_5).
+\]
+Thus their (16) becomes \eqref{ineq}, and (17)--(18) force at least two zero
+weights. Their Remark~13 restricts necessity to that branch.
+The independent low and high draws establish necessity for arbitrary
+supports.
+
+\begin{proof}
+By Theorem~\ref{general} we can work with finite dice. The first two
+bounds are precisely the $v_3,v_6$ bounds of \cite[p.~8, (13)]{bct}
+after substitution.
+
+\emph{Two kinds of $Z$-face.}
+Suppose $v_1v_5>0$. For every $Z$-face $z$ the forbidden ranking gives
+$\Pr(X>z)\Pr(Y<z)=0$. Hence $z$ is low (below all of $Y$) or high
+(above all of $X$), as in \cite[p.~5, Lemma~3]{bct}. Since $d>0$,
+the classes are disjoint. On $X>Y$ they give $XYZ$ and $ZXY$ respectively.
+Independence therefore fixes the low mass at $t=v_1/d\in(0,1)$.
+
+Take independent draws $L,H$ from the low and high conditional laws,
+independently of $X,Y$. Then
+\[
+ a=\Pr(X>L)=q/t,\qquad b=\Pr(Y<H)=s/(1-t).
+\]
+A win $X>Y$ implies both $X>L$ and $Y<H$, independent events. Thus
+$d\le ab$, the last inequality in \eqref{ineq}. The three bounds now
+read $a\le1$, $b\le1$, $d\le ab$, with $a,b>0$.
+
+\emph{A first construction.}
+Given the bounds, use the following word and weights, deleting zero
+entries throughout.
+\[
+\begin{array}{c|ccccccc}
+ &X&Z&Y&X&Y&Z&Y\\ \midrule
+ &1-a&t&d/a&a&b-d/a&1-t&1-b
+\end{array}
+\]
+Only the fourth position beats the third in an $X>Y$ win. This gives
+$d$, split by $Z$ into $v_1,v_5$, and $XZY$ is impossible. The other
+two comparisons have probabilities $ta$ and $(1-t)b$, fixing $v_3,v_6$.
+Normalization fixes $v_4$.
+
+\newpage
+\emph{Minimum inside a prescribed word.}
+Let $\ell$ be the largest low face, $h$ the smallest high face,
+$y$ the smallest $Y$ and $x$ the largest $X$. Necessarily
+\[
+ \ell<y<x<h.
+\]
+If $a<1$ there is an $X$ before $\ell$, and if $b<1$ there is a $Y$
+after $h$. Call these two outer letters optional, retaining each exactly
+when its inequality is strict. For $d=ab$ the displayed construction
+with the middle zero deleted already fits this subsequence.
+
+If $d<ab$, there exist faces $L<X'<Y'<H$ of types $Z,X,Y,Z$
+with $L$ low and $H$ high. Indeed the event $X>L,\ Y<H$ has mass
+$ab$ and wins account for just $d$. We show where the one extra letter
+must occur. The following table gives the possible words and weights,
+with optional outer letters included when their weights are positive.
+Write $c=d/b$ and $e=d/a$.
+\[
+\begin{array}{c@{\quad}l}
+\toprule
+\text{Word}&\text{Successive weights}\\ \midrule
+ XZYXYZY & 1-a,\ t,\ e,\ a,\ b-e,\ 1-t,\ 1-b\\
+ XZXYXZY & 1-a,\ t,\ a-c,\ b,\ c,\ 1-t,\ 1-b\\
+ ZXZYXZY & tf,\ 1-c,\ t(1-f),\ b,\ c,\ 1-t,\ 1-b\\
+ XZYXZYZ & 1-a,\ t,\ e,\ a,\ (1-t)(1-g),\ 1-e,\ (1-t)g\\
+\bottomrule
+\end{array}
+\]
+In row three require $a<1$ and put $f=(a-c)/(1-c)$.
+In row four require $b<1$ and put $g=(b-e)/(1-e)$.
+Both fractions, when used, lie strictly between zero and one.
+
+If $X'<\ell$, use $L,X',\ell,y,x,h$ and the optional final $Y$
+(row three). If $Y'>h$, use the optional initial $X$ followed by
+$\ell,y,x,h,Y',H$ (row four). Otherwise $\ell<X'<Y'<h$.
+If $X'<y$, insert $X'$ before $y$ (row two). If $X'>y$, insert $Y'$
+after $x$ when $Y'>x$ (row one), and insert $X'$ before $Y'$ using
+$Y'$ in place of $y$ when $Y'<x$ (row two). The optional ends still fit.
+
+In each row all low faces precede every $Y$ and all high faces follow
+every $X$. There is a single winning pair of mass $ae$ or $cb$.
+In row three the conditional probability of beating a low face is
+$c+(1-c)f=a$. In row four the probability of falling below a high face
+for $Y$ is $e+(1-e)g=b$. The other conditional probabilities follow
+directly from the rows. Thus each row gives the same profile by the
+first construction's calculation. The forced subsequences have exactly
+the length in \eqref{min}, proving both bounds.
+
+\newpage
+\emph{Endpoints.}
+Suppose $v_1v_5=0$. The last bound is automatic. When $d=0$ we have
+$X<Y$ almost surely. When $d>0$ and $v_1=0$, the first bound forces
+$q=0$, hence $X<Z$. When $d>0$ and $v_5=0$, the second forces
+$s=0$, hence $Z<Y$. These deductions also apply to the target entries
+alone, since $d,q,s$ are sums of entries.
+
+In each case call the ordered pair $A<B$ and the remaining die $C$.
+Let $l,m,r$ be the target probabilities that $C$ lies below, between or
+above the pair. The word $CACBC$ with weights $(l,1,m,1,r)$ works,
+again deleting zeros. If $k$ of the three probabilities are positive,
+at least $2+k$ faces are necessary. Three faces give just one ranking,
+and four give at most two.
+
+To see why this size fits inside any given realization, all $A$-faces
+precede all $B$-faces. Write $A_*$ for the largest $A$, $B_*$ for the
+smallest $B$. If $m=0$ or a $C$ lies between $A_*$ and $B_*$,
+use the preceding construction with these two faces and the required
+$C$-faces. Otherwise a middle outcome uses a $C$ inside the range
+of $A$ or of $B$. In the first case $l>0$ and the word contains
+$ACABC$ with the last $C$ required only if $r>0$. Use weights
+\[
+ \left(\frac{m}{l+m},\,l+m,\,\frac{l}{l+m},\,1,\,r\right).
+\]
+Indeed choose two $A$-faces straddling that $C$, then $B_*$ and,
+if needed, a higher $C$. The split gives middle mass $m$ and low
+mass $l$. For the other case reverse the order and swap $A,B$ and
+$l,r$. All formulas use only rational operations.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+Let $v$ be a probability vector on decreasing rankings
+$XYZ$, $XZY$, $YXZ$, $YZX$, $ZXY$, $ZYX$, relabelled so that $v_2=0$. A word
+lists the owners of distinct potential faces in increasing order.
+It realizes $v$ by independent draws with zero weights allowed
+exactly when \eqref{ineq} holds for $d=v_1+v_5$, $q=v_1+v_3$, $s=v_5+v_6$
+and the word contains one of the following subsequences, with zero
+weights deleted as in Theorem~\ref{face}.
+
+For $v_1v_5>0$ use $XZYXYZY$, $XZXYXZY$, $ZXZYXZY$ or $XZYXZYZ$.
+The last two require $v_1v_5<dqs$ and respectively $dq<v_1$ or $ds<v_5$.
+
+Otherwise take $(A,B,C)=(X,Y,Z)$ if $d=0$, $(X,Z,Y)$ if $d>0=v_1$,
+and $(Z,Y,X)$ if $d>0=v_5$. For $A<B$ let $l,m,r$ be the masses
+of $C$ below, between and above them. Use $CACBC$, $ACABC$
+if $lm>0$, or $CABCB$ if $mr>0$.
+
+The fixed word $XYZXYZXYZ$ of \cite[(2), (14)]{bct} misses some
+realizable profiles, even with all entries positive.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{face} proves the test. The Condorcet example in \cite[(1)]{bct} gives
+\[
+ v=(23,0,2,17,10,8)/60,\quad t=23/33,\quad a=55/92,\quad b=99/100.
+\]
+Since $d=11/20<ab$, seven faces are
+necessary and sufficient, recovering \cite[p.~5, Theorem~4]{bct}.
+The forced subsequence $ZYXZY$ (low, $y,x$, high, outer $Y$)
+does not fit in three copies of $XYZ$. The source's construction in
+\S3 permutes the variables. The fixed image is compact by continuity.
+Mix each marginal of a realization with a small positive proportion
+of the same continuous uniform law on $[0,1]$, independently.
+Ties still have zero probability. All six entries are positive since
+all three draws can be uniform. The profiles converge to the excluded
+one, hence stay outside the fixed image for small mixing proportions.
+\end{proof}
+
+\newpage
+\section{Comparison with earlier criteria}
+
+\begin{corollary}\label{sep}
+The probability vector
+$(1,0,1,5,1,1)/9$ in decreasing order convention
+$XYZ$, $XZY$, $YXZ$, $YZX$, $ZXY$, $ZYX$ passes the pairwise and chain tests
+of \cite[(10), (11), (13)]{bct} but cannot be realized by independent
+real variables $X,Y,Z$.
+\end{corollary}
+\begin{proof}
+For Trybu\l a's pairwise criterion \cite{try}, in the symmetric
+form \cite[Lemma~2.3]{vh} following \cite{suck}, the probabilities
+of $X>Y,Y>Z,Z>X$ are $(2,7,7)/9$.
+The minima in (10) and (11) equal $67/81$ and $32/81$
+respectively. The chain upper bounds in (13), multiplied by $81$,
+are $14,4,14,49,14,14$. Yet $d=q=s=2/9$ and
+$v_1v_5=9/729>8/729=dqs$.
+\end{proof}
+
+\begin{corollary}\label{dim}
+For three independent tie-free weighted dice with at most $k$ faces
+each, the set of distributions on the six strict rankings has
+semialgebraic dimension $0,3,5$ for $k=1$, $k=2$, $k\ge3$ respectively. For all realizable profiles of three independent real variables,
+the smallest universal per-die cap lies between three and four, and the smallest universal total
+between eight and twelve.
+\end{corollary}
+\begin{proof}
+For total size at most $N$, finitely many words give polynomial images
+of dimension at most $N-3$, by the three weight normalizations.
+The one-face case is finite. For $XYZXYZ$ with first masses $p,q',r$,
+the probabilities for $X>Y,X>Z,Y>Z$ are
+$( (1-p)q',(1-p)r,(1-q')r )$. Their Jacobian determinant
+$(1-p)r(1-2q')$ is nonzero at $p=q'=r=1/3$.
+For $k=3$, the word $abcabcba$ already gives dimension five
+\cite[v2, Lemma~5.16 and Proposition~5.17, p.~31]{bab}.
+Apply Theorem~\ref{general} for the upper caps.
+\end{proof}
+
+This answers the dimension question in \cite[\S6(2), p.~13]{tur}
+for three variables and bounds the cap in \S6(1).
+
+\begin{remark}[Algebraic inputs]
+For Turvey's construction question \cite[\S6(3), p.~13]{tur},
+suppose a realizable profile of three independent real variables is given
+by exact real algebraic numbers. Enumerate real algebraic weight tuples
+by integer polynomials and isolating intervals. Test the probability
+constraints, four-face caps and \eqref{cubic} by exact arithmetic.
+This terminates since the finite system has a real solution and hence
+a real algebraic one by transfer between real closed fields.
+Theorem~\ref{face} gives direct formulas when a ranking is absent.
+\end{remark}
+
+\paragraph{Formal scope.}
+For fifteen labels and five faces per die,
+\href{https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileRealization.lean}{\texttt{problem\_five}}
+proves the equivalence for arbitrary independent measurable real
+variables, with a finite product realization in the converse direction.
+For disjoint finite supports
+\href{https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileFiniteGrid.lean}{\texttt{profile\_mem\_finiteTest15}}
+proves compression, and
+\href{https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileFiniteGrid.lean}{\texttt{isClosed\_finiteTest15}}
+proves closedness of the test set. The four-face bound, Theorem~2,
+Corollaries~3--5 and Remark~6 have written proofs.
+The program checks the missing-ranking formulas on a denominator-20
+grid and examples of length at most nine.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{bab} E.~Babson, M.~Duchin, A.~Iseli, P.~Poggi-Corradini,
+D.~Thurston and J.~Tucker-Foltz, \emph{Models of random spanning trees},
+Random Structures \& Algorithms \textbf{68} (2026), e70063.
+\href{https://doi.org/10.1002/rsa.70063}{doi:10.1002/rsa.70063}.
+\href{https://arxiv.org/pdf/2407.20226v1}{arXiv:2407.20226v1}
+(2024), Theorem~5.3 and Lemma~5.4, p.~22.
+\href{https://arxiv.org/pdf/2407.20226v2}{Version 2}
+(2026), Theorem~5.4 and Lemma~5.5, pp.~23--25.
+\bibitem{bct} S.~Boz\'oki, L.~Csat\'o and J.~Temesi,
+\emph{Condorcet's nontransitive dice: A minimal realization of a complete
+ranking profile}, \href{https://arxiv.org/pdf/2611.23308v1}{arXiv:2611.23308v1}
+(2026).
+\bibitem{tur} L.~Turvey, \emph{Permutations from ranking independent
+random variables}, \href{https://arxiv.org/pdf/2610.11895v1}{arXiv:2610.11895v1}
+(2026).
+\bibitem{try} S.~Trybu\l a, \emph{On the paradox of three random variables},
+Applicationes Mathematicae \textbf{5} (1961), 321--332.
+\href{https://doi.org/10.4064/am-5-4-321-332}{doi:10.4064/am-5-4-321-332}.
+\bibitem{vh} P.~Vuksanovic and A.~J.~Hildebrand,
+\emph{On cyclic and nontransitive probabilities},
+Involve \textbf{14} (2021), 327--348.
+\href{https://doi.org/10.2140/involve.2021.14.327}{doi:10.2140/involve.2021.14.327}.
+\bibitem{suck} R.~Suck, \emph{Independent random utility representations},
+Mathematical Social Sciences \textbf{43} (2002), 371--389.
+\href{https://doi.org/10.1016/S0165-4896(02)00020-3}{doi:10.1016/S0165-4896(02)00020-3}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:bozoki-csato-temesi-2026-ranking-profile:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "44cadff65a186c7b2fc65790b1fe9e76c42651ab",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileRealization.lean"
+      },
+      "lineage": "collected:bozoki-csato-temesi-2026-ranking-profile:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bozoki-csato-temesi-2026-ranking-profile",
+      "scope": "in_scope",
+      "statement": "Let $v$ be a probability vector on the six orders $ABC$ of $X,Y,Z$,\nread as $A>B>C$. Independent real variables realize $v$ if and only if\nthere are probability vectors $p_X,p_Y,p_Z$ on $\\{1,\\ldots,12\\}$, each\nwith at most four positive entries, satisfying for every order\n\\begin{equation}\n v_{ABC}=\\sum_{12\\ge i>j>k\\ge1}p_A(i)p_B(j)p_C(k).\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Four faces per die and exact support sizes for missing rankings: Extending Babson et al. for the ranking problem of Bozóki, Csató and Temesi",
+      "toolchain": null,
+      "version": 3,
+      "work": "bozoki-csato-temesi-2026-ranking-profile"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:bozoki-csato-temesi-2026-ranking-profile:3:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "44cadff65a186c7b2fc65790b1fe9e76c42651ab",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileRealization.lean"
+      },
+      "lineage": "collected:bozoki-csato-temesi-2026-ranking-profile:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bozoki-csato-temesi-2026-ranking-profile",
+      "scope": "in_scope",
+      "statement": "Let $v$ be a probability vector in decreasing order convention\n$XYZ$, $XZY$, $YXZ$, $YZX$, $ZXY$, $ZYX$ with $v_2=0$. Set $d=v_1+v_5$,\n$q=v_1+v_3$, $s=v_5+v_6$ and let $[E]$ denote the indicator of $E$.\nIndependent real variables realize $v$ exactly when\n\\begin{equation}\n dq\\le v_1,\\qquad ds\\le v_5,\\qquad v_1v_5\\le dqs.\n\\end{equation}\nIf feasible, its minimum total number of faces is\n\\begin{equation}\n \\begin{cases}\n 4+[dq<v_1]+[ds<v_5]+[v_1v_5<dqs],&v_1v_5>0,\\\\\n 2+\\#\\{i:v_i>0\\},&v_1v_5=0.\n \\end{cases}\n\\end{equation}\nEvery finite realization contains a subsequence attaining this minimum\nafter reweighting. Rational profiles admit rational weights on that\nsubsequence.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Four faces per die and exact support sizes for missing rankings: Extending Babson et al. for the ranking problem of Bozóki, Csató and Temesi",
+      "toolchain": null,
+      "version": 3,
+      "work": "bozoki-csato-temesi-2026-ranking-profile"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:bozoki-csato-temesi-2026-ranking-profile:3:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "44cadff65a186c7b2fc65790b1fe9e76c42651ab",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileRealization.lean"
+      },
+      "lineage": "collected:bozoki-csato-temesi-2026-ranking-profile:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bozoki-csato-temesi-2026-ranking-profile",
+      "scope": "in_scope",
+      "statement": "Let $v$ be a probability vector on decreasing rankings\n$XYZ$, $XZY$, $YXZ$, $YZX$, $ZXY$, $ZYX$, relabelled so that $v_2=0$. A word\nlists the owners of distinct potential faces in increasing order.\nIt realizes $v$ by independent draws with zero weights allowed\nexactly when \\eqref{ineq} holds for $d=v_1+v_5$, $q=v_1+v_3$, $s=v_5+v_6$\nand the word contains one of the following subsequences, with zero\nweights deleted as in Theorem~\\ref{face}.\n\nFor $v_1v_5>0$ use $XZYXYZY$, $XZXYXZY$, $ZXZYXZY$ or $XZYXZYZ$.\nThe last two require $v_1v_5<dqs$ and respectively $dq<v_1$ or $ds<v_5$.\n\nOtherwise take $(A,B,C)=(X,Y,Z)$ if $d=0$, $(X,Z,Y)$ if $d>0=v_1$,\nand $(Z,Y,X)$ if $d>0=v_5$. For $A<B$ let $l,m,r$ be the masses\nof $C$ below, between and above them. Use $CACBC$, $ACABC$\nif $lm>0$, or $CABCB$ if $mr>0$.\n\nThe fixed word $XYZXYZXYZ$ of \\cite[(2), (14)]{bct} misses some\nrealizable profiles, even with all entries positive.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Four faces per die and exact support sizes for missing rankings: Extending Babson et al. for the ranking problem of Bozóki, Csató and Temesi",
+      "toolchain": null,
+      "version": 3,
+      "work": "bozoki-csato-temesi-2026-ranking-profile"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:bozoki-csato-temesi-2026-ranking-profile:3:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "44cadff65a186c7b2fc65790b1fe9e76c42651ab",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileRealization.lean"
+      },
+      "lineage": "collected:bozoki-csato-temesi-2026-ranking-profile:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bozoki-csato-temesi-2026-ranking-profile",
+      "scope": "in_scope",
+      "statement": "The probability vector\n$(1,0,1,5,1,1)/9$ in decreasing order convention\n$XYZ$, $XZY$, $YXZ$, $YZX$, $ZXY$, $ZYX$ passes the pairwise and chain tests\nof \\cite[(10), (11), (13)]{bct} but cannot be realized by independent\nreal variables $X,Y,Z$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Four faces per die and exact support sizes for missing rankings: Extending Babson et al. for the ranking problem of Bozóki, Csató and Temesi",
+      "toolchain": null,
+      "version": 3,
+      "work": "bozoki-csato-temesi-2026-ranking-profile"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:bozoki-csato-temesi-2026-ranking-profile:3:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "44cadff65a186c7b2fc65790b1fe9e76c42651ab",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/44cadff65a186c7b2fc65790b1fe9e76c42651ab/D5/S3/Combinatorics/Dice/RankingProfileRealization.lean"
+      },
+      "lineage": "collected:bozoki-csato-temesi-2026-ranking-profile:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bozoki-csato-temesi-2026-ranking-profile",
+      "scope": "in_scope",
+      "statement": "For three independent tie-free weighted dice with at most $k$ faces\neach, the set of distributions on the six strict rankings has\nsemialgebraic dimension $0,3,5$ for $k=1$, $k=2$, $k\\ge3$ respectively. For all realizable profiles of three independent real variables,\nthe smallest universal per-die cap lies between three and four, and the smallest universal total\nbetween eight and twelve.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Four faces per die and exact support sizes for missing rankings: Extending Babson et al. for the ranking problem of Bozóki, Csató and Temesi",
+      "toolchain": null,
+      "version": 3,
+      "work": "bozoki-csato-temesi-2026-ranking-profile"
+    }
+  ]
+}

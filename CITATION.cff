@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Four faces per die and exact support sizes for missing rankings: Extending Babson et al. for the ranking problem of Bozóki, Csató and Temesi"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-22"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/bozoki-csato-temesi-2026-ranking-profile?version=3"
+doi: "10.5281/zenodo.25531983"
+license: "CC-BY-4.0"
